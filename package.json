@@ -1,6 +1,9 @@
 {
-  "name": "agentsign",
+  "name": "@0xjunger/agentsign",
   "version": "0.0.1",
+  "publishConfig": {
+    "access": "public"
+  },
   "description": "Sign AI agent config files (CLAUDE.md, .cursor/rules, AGENTS.md) and verify the signatures in CI.",
   "type": "module",
   "bin": {
