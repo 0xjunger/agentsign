@@ -12,13 +12,23 @@ trust.
 
 ## Install / run
 
-Zero dependencies, no build step (plain ESM, Node ≥ 18):
+Zero dependencies, no build step (plain ESM, Node ≥ 18). Install globally
+straight from GitHub:
 
 ```bash
-node src/cli.js <command>     # from a clone
-# or, once published:
-npx agentsign <command>
+npm install -g github:0xjunger/agentsign
+agentsign <command>
 ```
+
+Or run a single command without installing:
+
+```bash
+npx github:0xjunger/agentsign <command>
+```
+
+> Note: the bare name `agentsign` on npm is an **unrelated** package. Install
+> from the GitHub spec above (or from a clone with `node src/cli.js`), not
+> `npx agentsign`.
 
 ## Quick start
 
@@ -64,12 +74,12 @@ be quietly narrowed (see Security below).
 
 ## CI
 
-Add `.github/workflows/agent-config.yml` (included here) and make the `agent-config` check
-**required** via branch protection. That required check is the product — the CLI just
-powers it.
+Copy [`examples/agent-config.yml`](examples/agent-config.yml) into your repo at
+`.github/workflows/agent-config.yml` and make the `agent-config` check **required** via
+branch protection. That required check is the product — the CLI just powers it.
 
 ```yaml
-- run: npx agentsign verify --pubkey -
+- run: npx github:0xjunger/agentsign verify --pubkey -
   env:
     AGENTSIGN_PUBKEY: ${{ vars.AGENTSIGN_PUBKEY }}  # from a repo/org variable, NOT the tree
 ```

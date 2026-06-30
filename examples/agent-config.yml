@@ -1,3 +1,7 @@
+# Copy this into your repo at .github/workflows/agent-config.yml to gate
+# changes to AI agent config files. Make the resulting "agent-config" check
+# required via branch protection so it must pass before merge.
+
 name: agent-config
 on: [pull_request]
 
@@ -9,7 +13,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-      - run: npx agentsign verify --pubkey -
+      # Installed straight from GitHub (the bare npm name `agentsign` is an
+      # unrelated package). Pin to a tag/commit for reproducible CI.
+      - run: npx github:0xjunger/agentsign verify --pubkey -
         env:
           # Trust anchor: comes from a repo/org variable, NOT the working tree.
           # An attacker who edits the config cannot also swap this key.

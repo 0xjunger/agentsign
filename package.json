@@ -1,7 +1,7 @@
 {
   "name": "agentsign",
   "version": "0.0.1",
-  "description": "Sign AI agent config files and verify the signatures in CI.",
+  "description": "Sign AI agent config files (CLAUDE.md, .cursor/rules, AGENTS.md) and verify the signatures in CI.",
   "type": "module",
   "bin": {
     "agentsign": "src/cli.js"
@@ -11,10 +11,33 @@
   },
   "files": [
     "src",
-    "README.md"
+    "README.md",
+    "LICENSE"
   ],
+  "keywords": [
+    "ai",
+    "agent",
+    "claude",
+    "cursor",
+    "claude-md",
+    "agents-md",
+    "signing",
+    "ed25519",
+    "ci",
+    "security",
+    "provenance"
+  ],
+  "author": "Jünger (@0xjunger)",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0xjunger/agentsign.git"
+  },
+  "homepage": "https://github.com/0xjunger/agentsign#readme",
+  "bugs": {
+    "url": "https://github.com/0xjunger/agentsign/issues"
+  },
   "engines": {
     "node": ">=18"
-  },
-  "license": "MIT"
+  }
 }
