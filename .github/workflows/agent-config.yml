@@ -1,0 +1,16 @@
+name: agent-config
+on: [pull_request]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npx agentsign verify --pubkey -
+        env:
+          # Trust anchor: comes from a repo/org variable, NOT the working tree.
+          # An attacker who edits the config cannot also swap this key.
+          AGENTSIGN_PUBKEY: ${{ vars.AGENTSIGN_PUBKEY }}

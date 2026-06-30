@@ -1,0 +1,4 @@
+# agentsign signs raw file bytes, so line endings must be stable across
+# checkouts. Let git normalize to LF in the repo; this prevents CRLF/LF
+# differences from causing false `verify` failures.
+* text=auto
